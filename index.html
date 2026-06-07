@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>線上遊戲術語辭典</title>
+    <title>線上遊戲用語辭典</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+        
         body {
             font-family: 'Noto Sans TC', sans-serif;
             background-color: #050505; /* 極致深黑背景 */
@@ -17,6 +18,7 @@
                 linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
             background-size: 30px 30px;
         }
+
         /* 自訂電競風霓虹卷軸 */
         ::-webkit-scrollbar {
             width: 6px;
@@ -31,6 +33,7 @@
         ::-webkit-scrollbar-thumb:hover {
             background: linear-gradient(to bottom, #c026d3, #0891b2); 
         }
+
         /* 自訂隱藏卷軸 (用於彈出視窗) */
         .custom-scrollbar::-webkit-scrollbar {
             width: 4px;
@@ -60,7 +63,7 @@
                 </span>
             </div>
             <h1 class="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-500 via-purple-500 to-cyan-400 mb-4 tracking-tighter drop-shadow-[0_0_15px_rgba(217,70,239,0.3)] italic">
-                線上遊戲術語辭典
+                線上遊戲用語辭典
             </h1>
             <p class="text-slate-400 text-lg font-medium">輸入注音、拼音、英文或中文，快速尋找電競與遊戲常用詞彙</p>
         </div>
@@ -189,7 +192,7 @@
             3: { title: "第三類：學生與年輕族群常用語", desc: "收錄學生與年輕玩家在遊戲社群及日常生活中常使用的詞彙" }
         };
 
-        // 辭典資料庫 (已整合原版 MOBA 術語與新增的格鬥遊戲、MMORPG 術語)
+        // 辭典資料庫 (已整合並去重)
         const dictionaryData = [
             // 第一類：遊戲專業術語
             { id: 2, category: 1, term: "兵線", bopomofo: "ㄅㄧㄥ ㄒㄧㄢˋ", pinyin: "bīng xiàn", english: "Minion Wave", etymology: "「兵」指小兵，「線」指行進路線。MOBA遊戲獨創概念，最早見於《DotA》社區討論。", definition: "由基地水晶定時生成、沿上路、中路、下路向前移動並互相廝殺的小兵序列；亦指雙方小兵交戰的地理位置。", example: "「先把中路兵線清了再打團，不然小兵會把我們的塔推掉。」" },
@@ -200,15 +203,15 @@
             { id: 10, category: 1, term: "輔助", bopomofo: "ㄈㄨˇ ㄓㄨˋ", pinyin: "fǔ zhù", english: "Support", etymology: "角色定位稱謂詞，從「協助」本義引申。在《英雄聯盟》早期輔助僅為「插眼工具人」，後演變為「團隊大腦」。", definition: "與物理輸出核心（ADC）同走下路，主動放棄小兵經濟，承擔視野佈控、核心保護、先手開團等支援職責的位置。", example: "「輔助把大龍坑視野做一下，準備打團了。」" },
             { id: 12, category: 1, term: "控制", bopomofo: "ㄎㄨㄥˋ ㄓˋ", pinyin: "kòng zhì", english: "Crowd Control", etymology: "英文直譯「人群控制」，源於MMORPG遊戲。", definition: "能夠剝奪、限制或改變敵方英雄行動自由與施法狀態的各類技能效果。按限制強度分為「硬控」（如眩暈、擊飛）與「軟控」（如減速、沉默）。", example: "「注意接控制！別讓他把技能用出來！」" },
             { id: 14, category: 1, term: "龍", bopomofo: "ㄌㄨㄥˊ", pinyin: "lóng", english: "Dragon", etymology: "西方奇幻文化中的龍形象。大龍「納什男爵」英文名Baron Nashor是對經典遊戲怪物「Roshan」的字母倒序致敬。", definition: "分佈於河道巢穴的超大型史詩野怪：下半區元素龍（小龍，擊殺累積龍魂獲得永久屬性加成），上半區納什男爵（大龍，擊殺後強化小兵與回城）。", example: "「這波聽我指揮，拿了龍就贏下對局了！」" },
-            { id: 18, category: 1, term: "坦克", bopomofo: "ㄊㄢˇ ㄎㄜˋ", pinyin: "tǎn kè", english: "Tank", etymology: "軍事外來語借用。英文「Tank」原指裝甲戰車。口語中因其「血厚耐打」也被稱為「肉」。", definition: "天生或通過裝備具備極高防禦力，承擔前排肉盾、吸收傷害、打亂陣型並提供控制保護的英雄類型。", example: "「對面傷害太高了，來個兄弟補個肉啊！」" },
+            { id: 18, category: 1, term: "坦克", bopomofo: "ㄊㄢˇ ㄎㄜˋ", pinyin: "tǎn kè", english: "Tank", etymology: "軍事外來語借用。英文「Tank」原指裝甲戰車。口語中因其「血厚耐打」也被稱為「肉」。", definition: "天生或通過裝備具備極高防禦力，承擔前排肉盾、吸收傷害、打亂陣型並提供控制保護的英雄類型。", example: "「對面的傷害太高了，隊伍裡需要有人選坦克來扛傷！」" },
             { id: 19, category: 1, term: "團控", bopomofo: "ㄊㄨㄢˊ ㄎㄨㄥˋ", pinyin: "tuán kòng", english: "AoE Crowd Control", etymology: "「團隊控制」的壓縮。", definition: "作用範圍廣、能同時對多個敵方目標施加控制的強力技能，通常是開啟5v5團戰的核心引擎。", example: "「站位分散一點！對面全是團控，別被一鍋端了！」" },
             { id: 21, category: 1, term: "英雄", bopomofo: "ㄧㄥ ㄒㄩㄥˊ", pinyin: "yīng xióng", english: "Champion", etymology: "源自《魔獸爭霸Ⅲ》的「英雄單位」概念。需注意：《英雄聯盟》官方英文術語為「Champion」，國服漢化時譯為「英雄」。", definition: "《英雄聯盟》中由玩家直接控制的虛擬角色，每個英雄擁有獨立的技能組、屬性成長線、皮膚及背景故事。", example: "「這個英雄傷害太過分了，建議下個版本直接砍掉。」" },
             { id: 22, category: 1, term: "野怪", bopomofo: "ㄧㄝˇ ㄍㄨㄞˋ", pinyin: "yě guài", english: "Neutral Creeps", etymology: "「野外怪物」的簡稱，借自傳統RPG遊戲。", definition: "散佈於野區各營地的中立生物，擊殺它們是打野位置的主要發育來源。", example: "「打野別來線上了，回你家野區刷你的野怪去吧。」" },
             { id: 23, category: 1, term: "野區", bopomofo: "ㄧㄝˇ ㄑㄩ", pinyin: "yě qū", english: "Jungle", etymology: "漢化意譯詞。英文「Jungle」意為「叢林」，因早期MOBA地圖將非兵線區域設計為樹木藤蔓叢生的地貌而得名。", definition: "召喚師峽谷中，除三條兵線及雙方基地外，所有由牆體、草叢、河道迷霧和野怪營地組成的區域。", example: "「我家野區全是别人，這對局沒法玩了。」" },
             { id: 24, category: 1, term: "隱身", bopomofo: "ㄧㄣˇ ㄕㄣ", pinyin: "yǐn shēn", english: "Stealth", etymology: "傳統神話修辭借用，原指身形隱藏的法術。在《英雄聯盟》設計中分為「偽裝」的靠近會被發現與「隱形」的絕對隱身。", definition: "英雄通過自身技能進入無法被敵方普通視覺直接觀察的狀態，用於繞後突襲、偵察或規避傷害。", example: "「帶掃描和真眼！對面有會隱身的刺客！」" },
             { id: 26, category: 1, term: "射手", bopomofo: "ㄕㄜˋ ㄕㄡˇ", pinyin: "shè shǒu", english: "ADC / Marksman", etymology: "英文「Attack Damage Carry」縮寫ADC，意為「物理傷害攜帶者」。Riot Games在S3賽季後將官方分類改為「Marksman」（射手），但社群仍混用。", definition: "主要承擔持續性遠程物理普通攻擊傷害，是團隊中後期摧毀防禦塔、擊殺坦克的核心輸出位置。", example: "「四保一戰術的核心，就是不惜一切代價讓射手活下來輸出。」" },
-
-            // 以下為新增的機制類專業術語 (格鬥與 MMORPG 基礎)
+            
+            // 以下為機制類專業術語 (格鬥與 MMORPG 基礎)
             { id: 101, category: 1, term: "輸入緩衝", bopomofo: "ㄕㄨ ㄖㄨˋ ㄏㄨㄢˇ ㄔㄨㄥ", pinyin: "shū rù huǎn chōng", english: "Input Buffer", etymology: "「輸入」是按按鍵，「緩衝」是暫存記憶。系統會在你無法行動時記住你的按鍵，等你能動時自動執行。", definition: "你在不能動的時候按了鍵，遊戲會幫你記住，等你能動的時候自動放出來。", example: "「你在倒地時一直按起身踢，利用輸入緩衝，一起來就會踢出去。」" },
             { id: 103, category: 1, term: "優先級", bopomofo: "ㄧㄡ ㄒㄧㄢ ㄐㄧˊ", pinyin: "yōu xiān jí", english: "Priority", etymology: "「優先級」就是誰先誰後的規則。當兩個人同時出招，系統會依照內建規則決定誰打中誰。", definition: "當兩人同時出招，系統會決定誰的效果先發生。通常抓技優先於攻擊。", example: "「他出重拳，你出抓，因為抓的優先級高，你會先抓到他。」" },
             { id: 104, category: 1, term: "前搖", bopomofo: "ㄑㄧㄢˊ ㄧㄠˊ", pinyin: "qián yáo", english: "Startup", etymology: "「搖」指動作開始前的擺動。遊戲中，每個攻擊都有預備動作，這段時間就叫前搖。", definition: "攻擊打中敵人之前的準備動作。前搖越長，越容易被對手打斷。", example: "「這招前搖太長，你剛舉手就會被對方輕拳點掉。」" },
@@ -224,7 +227,6 @@
             { id: 123, category: 1, term: "升龍", bopomofo: "ㄕㄥ ㄌㄨㄥˊ", pinyin: "shēng lóng", english: "Dragon Punch (DP)", etymology: "「升龍」來自《街頭霸王》的「昇龍拳」，因為往上衝、像龍升天。後來所有類似的對空技都被統稱升龍。", definition: "一種向上打的對空技能，可以打掉跳過來的敵人，但沒打中時破綻很大。", example: "「他跳過來，你用升龍把他打下來，但千萬別亂放，沒打到會被反擊。」" },
             { id: 126, category: 1, term: "連段", bopomofo: "ㄌㄧㄢˊ ㄉㄨㄢˋ", pinyin: "lián duàn", english: "Combo", etymology: "「連段」是日文「連續技」的簡稱。最早在《街頭霸王II》中被玩家發現普通攻擊接必殺技可以讓對手一直被打。", definition: "一套讓對手無法防禦的連續攻擊，打完的總傷害比單招高很多。", example: "「輕拳接輕拳再接必殺技，這套連段可以打掉三分之一血。」" },
             { id: 128, category: 1, term: "續關", bopomofo: "ㄒㄩˋ ㄍㄨㄢ", pinyin: "xù guān", english: "Continue", etymology: "「續關」是投錢接關，來自街機年代：輸了投幣可以繼續玩。", definition: "輸了一場後，可以再打一次，通常要投幣或用遊戲內的復活機會。", example: "「你還有一次復活機會，輸了可以續關，但要從頭打。」" },
-            { id: 131, category: 1, term: "坦克 (MMO)", bopomofo: "ㄊㄢˇ ㄎㄜˋ", pinyin: "tǎn kè", english: "Tank", etymology: "「坦克」原指軍事裝甲車。在《魔獸世界》等遊戲中，負責扛王、吸收傷害的角色被稱為坦克。", definition: "團隊中血最多、最硬的人，負責吸引王的攻擊、保護隊友。", example: "「你是坦克，站最前面，補師會補你，其他人不要搶仇恨。」" },
             { id: 132, category: 1, term: "仇恨", bopomofo: "ㄔㄡˊ ㄏㄣˋ", pinyin: "chóu hèn", english: "Threat / Aggro", etymology: "「仇恨」原指怨恨。在遊戲中，怪物會優先攻擊讓它最生氣的人。誰打牠、補血、靠近牠，都會增加仇恨值。", definition: "怪物對每個玩家的憤怒值。仇恨最高的人會被怪物追打。", example: "「你補血補太猛，仇恨跑到你身上了，快跑到坦克旁邊讓他把仇恨拉回去。」" },
             { id: 134, category: 1, term: "補師", bopomofo: "ㄅㄨˇ ㄕ", pinyin: "bǔ shī", english: "Healer", etymology: "「補」是補血，「師」是職業。《魔獸世界》正式把補師定為團隊鐵三角之一。", definition: "負責幫隊友回血的職業。團隊沒有補師就無法打副本。", example: "「補師注意坦克的血量，他快倒了，快丟大補。」" },
             { id: 135, category: 1, term: "仇恨列表", bopomofo: "ㄔㄡˊ ㄏㄣˋ ㄌㄧㄝˋ ㄅㄧㄠˇ", pinyin: "chóu hèn liè biǎo", english: "Threat Table", etymology: "「列表」是清單。遊戲系統記錄每個玩家對怪物的仇恨值，從高到低排列。", definition: "顯示誰對怪物的仇恨最高。坦克要維持第一名。", example: "「你看仇恨列表，你現在第二名，再打兩下就搶贏坦克了。」" },
@@ -232,9 +234,7 @@
             { id: 145, category: 1, term: "首領", bopomofo: "ㄕㄡˇ ㄌㄧㄥˇ", pinyin: "shǒu lǐng", english: "Boss", etymology: "「Boss」英文原意是老闆。遊戲中關卡最後的強大敵人就叫Boss，中文玩家稱「首領」。", definition: "副本中最強大的敵人，通常有好幾階段的特殊技能。", example: "「小怪清完了，準備打首領，注意躲首領的範圍技。」" },
             { id: 146, category: 1, term: "狂暴", bopomofo: "ㄎㄨㄤˊ ㄅㄠˋ", pinyin: "kuáng bào", english: "Enrage", etymology: "「狂暴」指發狂。如果打首領太久沒殺死，首領會進入狂暴狀態，傷害暴增。", definition: "首領打到一定時間後會變超強，逼你一定要在時間內打完。", example: "「快點輸出，首領快要狂暴了，狂暴後一下秒殺一個。」" },
             { id: 150, category: 1, term: "易傷", bopomofo: "ㄧˋ ㄕㄤ", pinyin: "yì shāng", english: "Vulnerability Phase", etymology: "「易傷」就是容易受傷。首領在某些階段會降低防禦或承受額外傷害。", definition: "首領受到額外傷害的階段，這時候全隊要集中火力。", example: "「首領蹲下去了，易傷階段來了，所有人開大招打！」" },
-            { id: 159, category: 1, term: "增益 (Buff)", bopomofo: "ㄗㄥ ㄧˋ", pinyin: "zēng yì", english: "Buff", etymology: "「增益」就是增加好處。給自己或隊友加正面效果，例如增加攻擊力、移動速度。", definition: "讓角色暫時變強的狀態。", example: "「牧師幫大家加耐力增益，血量上限多10%。」" },
             { id: 160, category: 1, term: "減益", bopomofo: "ㄐㄧㄢˇ ㄧˋ", pinyin: "jiǎn yì", english: "Debuff", etymology: "與增益相反，指加在敵人身上的負面效果，例如降低防禦、持續扣血。", definition: "讓敵人暫時變弱或持續受傷的狀態。", example: "「術士給首領上詛咒減益，牠的攻擊力會降低。」" },
-
 
             // 第二類：遊戲選手與玩家實戰用語
             { id: 1, category: 2, term: "補刀", bopomofo: "ㄅㄨˇ ㄉㄠ", pinyin: "bǔ dāo", english: "Last Hit", etymology: "源自《魔獸爭霸Ⅲ》自訂地圖《DotA》漢化翻譯「補上最後一刀」，後由《英雄聯盟》社群繼承。「補」指追加攻擊，「刀」代指攻擊動作。", definition: "對小兵作出使其陣亡的最後一次攻擊，從而獨享該小兵死亡時給予的金幣與經驗。", example: "「10分鐘補刀100個，這是職業選手的基本功。」" },
@@ -255,7 +255,7 @@
             { id: 31, category: 2, term: "越塔", bopomofo: "ㄩㄝˋ ㄊㄚˇ", pinyin: "yuè tǎ", english: "Turret Dive", etymology: "「越過防禦塔」的簡稱。", definition: "己方在兵線進塔或人數佔優時，衝入敵方防禦塔仇恨範圍內，頂著塔傷擊殺塔下殘血英雄的高風險進攻行為。", example: "「沒兵線別越塔，塔打人超疼，三下你就沒了。」" },
             { id: 32, category: 2, term: "控場", bopomofo: "ㄎㄨㄥˋ ㄔㄤˇ", pinyin: "kòng chǎng", english: "Zone Control", etymology: "源自早期MMORPG與舞台術語，指控制場面的能力。", definition: "使用限制性技能或大範圍壓制力，來掌控戰局節奏與敵方行動空間的行為。", example: "「這隻角色的控場能力太強了，對面完全動不了。」" },
 
-            // 以下為新增的戰術與玩家操作實戰用語 (格鬥與 MMORPG)
+            // 以下為戰術與玩家操作實戰用語 (格鬥與 MMORPG)
             { id: 102, category: 2, term: "取消", bopomofo: "ㄑㄩˇ ㄒㄧㄠ", pinyin: "qǔ xiāo", english: "Cancel", etymology: "「取消」就是中斷目前動作。格鬥遊戲中，你可以用一個新招式打斷前一個招式的收尾動作。", definition: "用一個新招式強行中斷前一個招式的收尾動作，讓你接招更快。", example: "「輕拳後馬上取消接必殺技，對手就來不及防。」" },
             { id: 113, category: 2, term: "確反", bopomofo: "ㄑㄩㄝˋ ㄈㄢˇ", pinyin: "què fǎn", english: "Punish", etymology: "「確」就是肯定、一定，「反」就是反擊。某些招式破綻很大，你只要防住，就一定能反打成功。", definition: "對方出完一個破綻很大的招式後，你一定能打到他，而且他無法防禦。", example: "「他這招被防住後有-15幀的硬直，你可以用輕拳確反。」" },
             { id: 114, category: 2, term: "目押", bopomofo: "ㄇㄨˋ ㄧㄚ", pinyin: "mù yā", english: "Hit Confirm / Link", etymology: "日文「目押し」，指用眼睛看節奏來按鍵。不是亂按，而是抓準前一招打中的瞬間接下一招。", definition: "用眼睛看準時機，在特定時間點按下按鍵才能連上的連段技巧。", example: "「這套目押連段要練節奏，不能狂按，要看到打中的那一幀再按下一拳。」" },
@@ -272,7 +272,6 @@
             { id: 133, category: 2, term: "仇恨失控 (OT)", bopomofo: "ㄔㄡˊ ㄏㄣˋ ㄕ ㄎㄨㄥˋ", pinyin: "chóu hèn shī kòng", english: "Over Threat (OT)", etymology: "仇恨失控是「Over Threat」翻譯而來。當輸出或補師的仇恨超過坦克，導致王轉頭打他們，就叫OT。", definition: "你的仇恨超過了坦克，王轉頭來打你，通常會導致滅團。", example: "「你別再輸出了，再打就要OT了，等坦克拉穩。」" },
             { id: 136, category: 2, term: "拉怪", bopomofo: "ㄌㄚ ㄍㄨㄞˋ", pinyin: "lā guài", english: "Pull", etymology: "「拉」是吸引帶動。坦克用遠程技能吸引怪物過來，避免隊友被圍攻。", definition: "坦克用技能吸引怪物，把它帶到適合戰鬥的位置。", example: "「坦克去拉怪，其他人退後，不要亂動。」" },
             { id: 137, category: 2, term: "群拉", bopomofo: "ㄑㄩㄣˊ ㄌㄚ", pinyin: "qún lā", english: "AoE Pull", etymology: "「群」是多隻怪物。坦克用範圍技能同時吸引多隻怪物的仇恨。", definition: "一次拉住好幾隻怪物，不讓它們去打隊友。", example: "「這波有三隻小怪，你要用群拉技能全部拉住。」" },
-            { id: 138, category: 2, term: "控場 (CC)", bopomofo: "ㄎㄨㄥˋ ㄔㄤˇ", pinyin: "kòng chǎng", english: "Crowd Control (CC)", etymology: "「控場」就是控制場面。用暈眩、變羊、冰凍等技能讓怪物暫時無法行動。", definition: "用控制技能（暈、冰、睡）讓怪物暫時不能動，方便分批擊殺。", example: "「法師把那隻怪冰凍控場，我們先打另外兩隻。」" },
             { id: 139, category: 2, term: "驅散", bopomofo: "ㄑㄩ ㄙㄢˋ", pinyin: "qū sàn", english: "Dispel", etymology: "「驅散」本意是趕走。指補師可以用技能消除隊友身上的中毒、詛咒等負面效果。", definition: "移除隊友或敵人身上的增益或減益效果。", example: "「他被沉默了不能補血，快幫他驅散！」" },
             { id: 140, category: 2, term: "群驅", bopomofo: "ㄑㄩㄣˊ ㄑㄩ", pinyin: "qún qū", english: "Mass Dispel", etymology: "「群」是多人，「驅」是驅散。一次驅散整個團隊所有人的負面效果。", definition: "一次消除全隊所有人身上的負面狀態。", example: "「首領放了全團中毒，補師快用群驅！」" },
             { id: 141, category: 2, term: "戰復", bopomofo: "ㄓㄢˋ ㄈㄨˋ", pinyin: "zhàn fù", english: "Battle Resurrection (Brez)", etymology: "「戰」是戰鬥中，「復」是復活。某些職業可以在戰鬥中把人拉起來復活。", definition: "在戰鬥中直接復活死亡的隊友，不用等脫離戰鬥。", example: "「坦克倒了，德魯伊快用戰復拉他起來！」" },
@@ -286,7 +285,6 @@
             { id: 155, category: 2, term: "跑位", bopomofo: "ㄆㄠˇ ㄨㄟˋ", pinyin: "pǎo wèi", english: "Positioning", etymology: "「跑」是移動，「位」是位置。躲避首領的技能而移動到安全點。", definition: "根據首領的技能移動到安全位置。", example: "「首領噴火了，大家跑位到牠背後！」" },
             { id: 156, category: 2, term: "站位", bopomofo: "ㄓㄢˋ ㄨㄟˋ", pinyin: "zhàn wèi", english: "Standing Position", etymology: "與跑位相對，站位指每個人應該固定的位置。例如坦克站正面、輸出站背面。", definition: "團隊成員各自固定的戰鬥位置，避免互相干擾。", example: "「輸出全部站首領背後，不要跟坦克站正面，會被順劈斬打死。」" },
             { id: 157, category: 2, term: "斷法", bopomofo: "ㄉㄨㄢˋ ㄈㄚˇ", pinyin: "duàn fǎ", english: "Interrupt", etymology: "「斷」是中斷，「法」是施法。用打斷技能讓敵人的讀條技能失效。", definition: "在敵人讀條時用打斷技能，讓他的招式放不出來。", example: "「首領在讀條大絕，快斷法！誰有打斷？」" },
-            { id: 158, category: 2, term: "沉默 (MMO)", bopomofo: "ㄔㄣˊ ㄇㄛˋ", pinyin: "chén mò", english: "Silence", etymology: "同格鬥遊戲的「沉默」。讓敵人一段時間內不能施法。", definition: "讓敵人無法使用魔法技能，只能普通攻擊。", example: "「先把那隻法師怪沉默，他就不能補血了。」" },
 
             // 第三類：學生與年輕族群常用語
             { id: 33, category: 3, term: "雷隊友", bopomofo: "ㄌㄟˊ ㄉㄨㄟˋ ㄧㄡˇ", pinyin: "léi duì yǒu", english: "Troll / Feeder", etymology: "台灣網路流行語，「雷」在此作形容詞或動詞，意指像踩到地雷一樣帶來災難。", definition: "指在遊戲中表現極差、失誤頻頻，甚至拖累整個團隊的玩家。", example: "「這場又排到雷隊友了，我真的帶不動啊！」" },
@@ -297,8 +295,21 @@
             { id: 152, category: 3, term: "修裝", bopomofo: "ㄒㄧㄡ ㄓㄨㄤ", pinyin: "xiū ㄓㄨㄤ", english: "Repair", etymology: "「修」是修理，「裝」是裝備。戰鬥中死亡會讓裝備耐久度下降，降到0就沒有效果。", definition: "用金錢修理受損的裝備，恢復耐久度。", example: "「滅團太多次，我的裝備紅了，先回城修裝再打。」" }
         ];
 
-        // 預先依注音符號（ㄅㄆㄇㄈ）的 Unicode 順序進行全域排序
-        dictionaryData.sort((a, b) => (a.bopomofo || "") > (b.bopomofo || "") ? 1 : -1);
+        // 使用 Intl.Collator 以「注音優先，其次筆劃」進行進階排序
+        const strokeCollator = new Intl.Collator('zh-TW', { collation: 'stroke' });
+
+        dictionaryData.sort((a, b) => {
+            const bopoA = a.bopomofo || "";
+            const bopoB = b.bopomofo || "";
+
+            // 第一層比較：注音符號
+            if (bopoA !== bopoB) {
+                return bopoA > bopoB ? 1 : -1;
+            }
+            
+            // 第二層比較：注音相同時，比較中文字的筆劃
+            return strokeCollator.compare(a.term, b.term);
+        });
 
         // DOM 元素參考
         const container = document.getElementById('dictionaryContainer');
